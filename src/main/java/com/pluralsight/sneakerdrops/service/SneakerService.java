@@ -28,6 +28,9 @@ public class SneakerService {
 
     public List<Sneaker> search(String brand, BigDecimal minPrice, BigDecimal maxPrice, Boolean limited){
         List<Sneaker> sneakers = sneakerRepository.findAll();
+/*        if(brand !=null){
+            sneakers = sneakerRepository.findByBrand(brand);
+        }else{sneakers = sneakerRepository.findAll();}*/
 
         return sneakers.stream()
                 .filter(sneaker -> brand == null || sneaker.getBrand().equalsIgnoreCase(brand))
